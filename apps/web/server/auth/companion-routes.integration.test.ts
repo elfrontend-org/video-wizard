@@ -127,6 +127,7 @@ it('rejects human attempts at a real receipt origin and verifies expiry and revo
   expect((await read()).status).toBe(401);
 });
 it('loads the studio without a legacy key and reports a configuration error only on use', async () => {
+  vi.stubEnv('CONTENT_ANALYSIS_PROVIDER', 'openai');
   vi.stubEnv('OPENAI_API_KEY', '');
   const { AI_MODELS } = await import('@/server/config/ai');
   expect(() => AI_MODELS.contentAnalysis).toThrow(/OPENAI_API_KEY/);

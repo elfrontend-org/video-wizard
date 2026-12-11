@@ -1,4 +1,5 @@
 import { workspacePage } from '@/server/auth/page-policy';
+import { isContentAnalysisAvailable } from '@/server/config/ai';
 import { ShortsWorkspace } from '@/features/studio-shorts/components/shorts-workspace';
 export const metadata = { title: 'Shorts · Video Wizard' };
 export default workspacePage('/shorts', async (user, { searchParams }) => {
@@ -9,7 +10,7 @@ export default workspacePage('/shorts', async (user, { searchParams }) => {
       key={user.id + (sourceId ?? '')}
       ownerId={user.id}
       sourceId={sourceId}
-      analysisAvailable={!!process.env.OPENAI_API_KEY}
+      analysisAvailable={isContentAnalysisAvailable()}
     />
   );
 });

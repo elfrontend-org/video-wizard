@@ -43,7 +43,7 @@ Organized server-side code following best practices and separation of concerns.
 ```
 server/
 ├── config/                        # Server configurations
-│   └── ai.ts                     # OpenAI model config (gpt-5-mini)
+│   └── ai.ts                     # Content analysis provider config
 ├── services/                      # Business logic
 │   ├── content-analysis-service.ts   # AI-powered viral clip detection
 │   ├── subtitle-generation-service.ts # Subtitle generation + Remotion rendering
@@ -163,9 +163,9 @@ RenderResponse { success, outputUrl, fileSize, duration }
 
 ### AI Config (`config/ai.ts`)
 
-- Model: `gpt-5-mini` via `@ai-sdk/openai`
-- Validates `OPENAI_API_KEY` environment variable
-- Exports: `AI_MODELS`, `validateAIConfig()`
+- Uses `gpt-6.1-terra` by default with `OPENAI_API_KEY`.
+- Set `CONTENT_ANALYSIS_PROVIDER=openrouter` with `OPENROUTER_API_KEY` to use the free router or a structured-output model with a `:free` ID.
+- See the [provider setup](../../../docs/authentication.md#proveedor-de-análisis-de-contenido).
 
 ### Viral Editor Prompt (`prompts/viral-editor.ts`)
 

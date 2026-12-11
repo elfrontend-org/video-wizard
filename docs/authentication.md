@@ -101,6 +101,20 @@ Los previews Remotion y HyperFrames usan el mismo intercambio. Next autoriza un 
 
 Genera cada secreto de forma independiente con un gestor de contraseñas y guárdalo en la configuración privada con permisos 0600. En Docker usa los orígenes y nombres de servicio del ejemplo de entorno raíz. La imagen configura la ruta Linux de Chromium. [Instalación con Compose](./DOCKER_SETUP.md)
 
+### Proveedor de análisis de contenido
+
+Video Wizard, Análisis de texto y las sugerencias de Shorts usan la misma configuración. Por defecto, el servidor web usa `gpt-6.1-terra` con `OPENAI_API_KEY`. Para usar OpenRouter, añade estas variables a `apps/web/.env.local` o a `.env.docker` y reinicia el servidor web.
+
+```dotenv
+CONTENT_ANALYSIS_PROVIDER=openrouter
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=openrouter/free
+```
+
+Pon tu clave de OpenRouter en `OPENROUTER_API_KEY`. `OPENROUTER_MODEL` es opcional y vale `openrouter/free` por defecto. Puedes fijar un ID con sufijo `:free` que admita salidas estructuradas. El proveedor seleccionado recibe la transcripción para sugerir clips. OpenRouter aplica sus propios límites y disponibilidad a los modelos gratuitos. [Router gratuito](https://openrouter.ai/openrouter/free) · [Salidas estructuradas](https://openrouter.ai/docs/guides/features/structured-outputs)
+
+Si usas OpenRouter, puedes dejar `OPENAI_API_KEY` vacía para el análisis. En Python, `USE_OPENAI_API=false` habilita Whisper local para la transcripción.
+
 ## Base nueva o existente
 
 En una base nueva configura la conexión y secretos y aplica los tres comandos desde la raíz. En una instalación que ya contiene datos detén web y worker, comprueba el nombre de base con `SELECT current_database()`, conserva una copia privada de los recursos y guarda una copia PostgreSQL en formato custom. Verifica que `pg_restore --list` pueda leerla antes de migrar. Pasa las credenciales con la configuración privada de PostgreSQL. El preflight lee conteos y detecta coincidencias entre correos tras quitar el espacio exterior y convertir a minúsculas. Resuelve las colisiones con el responsable de esas identidades antes de reintentar.
