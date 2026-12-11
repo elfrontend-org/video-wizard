@@ -1,14 +1,8 @@
 import { generateText, Output } from 'ai';
-import { AI_MODELS, validateAIConfig } from '../config/ai';
+import { AI_MODELS } from '../config/ai';
 import { logger, safeAsync, validateString } from '../lib/utils';
-import {
-    buildAnalysisPrompt,
-    VIRAL_EDITOR_SYSTEM_PROMPT,
-} from '../prompts/viral-editor';
-import {
-    ContentAnalysis,
-    ContentAnalysisSchema,
-} from '../types/content-analysis';
+import { buildAnalysisPrompt, VIRAL_EDITOR_SYSTEM_PROMPT } from '../prompts/viral-editor';
+import { ContentAnalysis, ContentAnalysisSchema } from '../types/content-analysis';
 
 /**
  * Service for video content analysis
@@ -26,8 +20,7 @@ export class ContentAnalysisService {
    * @throws Error if AI configuration is invalid or analysis fails
    */
   async analyzeTranscript(transcript: string, language: string = 'en'): Promise<ContentAnalysis> {
-    // Validate configuration before proceeding
-    validateAIConfig();
+    const model = AI_MODELS.contentAnalysis;
 
     // Validate input
     this.validateTranscript(transcript);
@@ -39,7 +32,7 @@ export class ContentAnalysisService {
 
     return safeAsync(async () => {
       const { output } = await generateText({
-        model: AI_MODELS.contentAnalysis,
+        model,
         output: Output.object({
           schema: ContentAnalysisSchema,
         }),
@@ -58,7 +51,7 @@ export class ContentAnalysisService {
 
   /**
    * Validates that a transcription meets minimum requirements
-   * 
+   *
    * @param transcript - The transcription to validate
    * @returns true if valid
    * @throws Error with descriptive message if invalid

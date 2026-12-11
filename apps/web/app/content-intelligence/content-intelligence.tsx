@@ -62,8 +62,8 @@ export default function ContentIntelligence({ analysisAvailable }: { analysisAva
           </div>
           {!analysisAvailable && (
             <div className="production-callout">
-              El análisis automático requiere configurar OpenAI en este estudio. Puedes trabajar el
-              guion en el{' '}
+              El análisis automático requiere configurar un proveedor de IA en este estudio. Puedes
+              trabajar el guion en el{' '}
               <Link className="underline" href="/create">
                 chat creativo
               </Link>

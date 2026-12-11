@@ -454,8 +454,8 @@ export function VideoContainer({
                 </>
               ) : (
                 <div className="production-callout">
-                  El análisis automático requiere configurar OpenAI en este estudio. Puedes marcar
-                  los cortes a mano en Shorts.
+                  El análisis automático requiere configurar un proveedor de IA en este estudio.
+                  Puedes marcar los cortes a mano en Shorts.
                 </div>
               )}
               <button
